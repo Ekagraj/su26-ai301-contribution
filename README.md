@@ -1,29 +1,34 @@
-# Contribution #1: Annotate missing x86_64 syscall arguments in pwndbg
+# Contribution #1: Add a compatibility test for the `$sortArray` operator in DocumentDB
 
 **Contribution Number:** 1
 **Student:** Ekagraj
-**Issue:** https://github.com/pwndbg/pwndbg/issues/3014
+**Issue:** https://github.com/documentdb/functional-tests/issues/302
 **Status:** Phase I Complete
 
 ---
 
 ## Why I Chose This Issue
 
-I picked this issue because it sits right in the middle of two things I wanted to
-get out of this program: writing real Python in a project people actually use, and
-finally getting hands-on with low-level systems stuff like syscalls, registers, and
-calling conventions. pwndbg is a debugger plugin used a lot in reverse engineering
-and CTF circles, so it felt like a project where a small, focused fix could still be
-meaningful (and look good on my profile later).
+As an MSDS student at Columbia, I wanted my first open-source contribution to be in
+Python and connected to data and databases, so it lines up with the kind of work I'm
+training for. This issue is in DocumentDB's functional-tests repo — DocumentDB is
+Microsoft's open-source, MongoDB-compatible database — and the task is to add
+comprehensive compatibility tests for the `$sortArray` aggregation operator, verifying
+that DocumentDB sorts arrays exactly the way MongoDB does.
 
-What sold me was that the issue is well-defined without being trivial. The problem is
-easy to explain in one sentence — some x86_64 Linux syscalls show their arguments as
-raw register values instead of named ones — but fixing it properly still involves
-adding a real data source and wiring it into the existing lookup, plus tests. The
-maintainers had also already talked through the root cause and roughly agreed on a
-direction in the comments, so I'm not walking in blind. That mix of "clear enough to
-start" and "substantial enough to learn from" is exactly what I was looking for for a
-first open-source contribution.
+I chose `$sortArray` specifically because it's substantial without being overwhelming.
+The operator currently only has a smoke test, so the real work is building a thorough
+test matrix: ascending and descending sorts, sorting arrays of documents by one or more
+fields, BSON type ordering for mixed-type arrays, and edge cases like empty arrays,
+single elements, and null or missing values. That gives me a meaningful, real-world
+testing problem while still being one clearly bounded operator. The suite is built with
+pytest and already has many existing operator tests, so I have a clear pattern to follow:
+pick representative inputs, run the operator on both engines, and assert the outputs
+match. It's also completely clean — the issue is unassigned with no open pull request —
+and the project is welcoming, with a CONTRIBUTING guide and a test framework already in
+place. On my resume this maps directly to Python, databases, and testing rigor, which are
+all relevant to data science, and the repo has hundreds of similar operator issues if I
+want to keep contributing after this one.
 
 ---
 
